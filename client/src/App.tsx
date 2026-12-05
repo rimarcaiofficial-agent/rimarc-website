@@ -9,6 +9,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
+import VoiceSolution from "./pages/VoiceSolution";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -43,6 +44,9 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="demos/ai-voice-sales-agent" element={<VoiceDemo />} />
+          <Route path="solutions/voice-agent/real-estate" element={<VoiceSolution path="/solutions/voice-agent/real-estate" />} />
+          <Route path="solutions/voice-agent/healthcare" element={<VoiceSolution path="/solutions/voice-agent/healthcare" />} />
+          <Route path="solutions/voice-agent/e-commerce" element={<VoiceSolution path="/solutions/voice-agent/e-commerce" />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy" element={<Privacy />} />

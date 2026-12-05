@@ -9,8 +9,9 @@ Last full review: 28 Nov 2026.
 - **Live site:** https://www.rimarcai.com (the bare `rimarcai.com` redirects to www).
 - **Purpose:** first-launch marketing site for RIMARC AI, focused on one product: the AI Voice Sales
   Agent. Visitors request a demo through a form; entries are saved to a Google Sheet and emailed.
-- **Pages:** `/` (home), `/demos/ai-voice-sales-agent` (demo form + sample call), `/about`, `/contact`,
-  `/privacy`, plus a 404 page. Unlisted helper page: `/email/signature.html` (Gmail signature).
+- **Pages:** `/` (home: hero, product video, solutions grid, how we work), three RIMARC Voice solution pages
+  `/solutions/voice-agent/real-estate`, `/healthcare`, `/e-commerce` (call recordings + highlights),
+  `/demos/ai-voice-sales-agent` (demo form + sample call), `/about`, `/contact`, `/privacy`, plus a 404 page. Unlisted helper page: `/email/signature.html` (Gmail signature).
 - **Code:** https://github.com/voiceagent-dev/rimarc-website (public), branch `main`.
 
 ## 2. Accounts and services (who owns what)
@@ -74,6 +75,8 @@ GitHub Actions + GitHub Pages · Google Apps Script. Node 22 for building.
 | `client/src/pages/` | One file per page: Home, VoiceDemo, About, Contact, Privacy, NotFound |
 | `client/src/sections/` | Home sections (`WhatItSolves.tsx`); `FutureSections.tsx` holds hidden Services/Demos sections for a later launch |
 | `client/src/components/` | Layout (header/footer), Brand (logo, arc, Reveal fade-in), DemoCallForm, ContactForm, HeroAnimation, PhoneMockup, Picture |
+| `client/src/data/solutions.ts` | Every solution card and page: status (live / soon), copy, call recordings (audio, transcript, highlights) and upcoming recording slots |
+| `client/public/media/` | Product video + poster, and call recordings under `calls/` (MP3) |
 | `client/src/data/site.ts` | Site name, contact email, LinkedIn URL, menu (`NAV`) |
 | `client/src/data/seo.ts` | Title + description for every page (used in the browser and at build time) |
 | `client/src/data/formOptions.ts` | Form choices (locations, purposes, configurations, dial codes). Must match the Apps Script lists. |
@@ -109,9 +112,13 @@ a green tick, then hard-refresh the site (Cmd + Shift + R). Nothing else is need
 ### Common edits
 | Change | Where |
 |---|---|
+| Add a call recording | Put the MP3 in `client/public/media/calls/`, add a `Recording` (transcript with start times, 2–4 highlights) to the solution in `client/src/data/solutions.ts`, remove its `upcoming` slot |
+| Add a solution | New entry in `client/src/data/solutions.ts`, its path in `client/src/data/seo.ts` and a route in `client/src/App.tsx` |
 | Text on a page | `client/src/pages/*.tsx` (home sections also in `client/src/sections/`) |
 | Page title / Google description | `client/src/data/seo.ts` |
-| Contact email, LinkedIn, menu | `client/src/data/site.ts` |
+| Contact email, LinkedIn, menu | `client/src/data/solutions.ts` | Every solution card and page: status (live / soon), copy, call recordings (audio, transcript, highlights) and upcoming recording slots |
+| `client/public/media/` | Product video + poster, and call recordings under `calls/` (MP3) |
+| `client/src/data/site.ts` |
 | Form options | `client/src/data/formOptions.ts` **and** the lists at the top of `google-sheets/demo-leads.gs` (then redeploy the script) |
 | Colours, fonts, button styles | `client/src/styles/index.css` (`@theme` tokens, `@utility` classes) |
 | New page | Add a route in `client/src/App.tsx`, a page in `client/src/pages/`, an entry in `client/src/data/seo.ts` (the sitemap updates itself) |

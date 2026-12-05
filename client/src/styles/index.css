@@ -276,3 +276,30 @@
     opacity: 0.6;
   }
 }
+
+/* Call player: the progress fill uses the brand arc gradient. */
+.arc-bar {
+  background: linear-gradient(90deg, #ff7a1a, #f2367e 45%, #8b5cf6 75%, #14b8a6);
+}
+
+/* Upcoming recording slots: a soft pulsing ring and a gently bouncing audio icon. */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(139 92 246 / 0.35); }
+  100% { box-shadow: 0 0 0 14px rgb(139 92 246 / 0); }
+}
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.7); }
+}
+.eq-icon {
+  animation: eq-bounce 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .eq-icon {
+    animation: none;
+  }
+}

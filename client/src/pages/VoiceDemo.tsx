@@ -34,7 +34,7 @@ export default function VoiceDemo() {
         <nav aria-label="Breadcrumb" className="text-[14px] text-muted">
           <Link to="/" className="hover:text-ink">Home</Link>
           <span className="mx-2">/</span>
-          <span className="text-ink">AI Voice Sales Agent</span>
+          <span className="text-ink">RIMARC Voice live demo</span>
         </nav>
         <div className="mt-8 grid items-end gap-6 lg:grid-cols-2">
           <Reveal>

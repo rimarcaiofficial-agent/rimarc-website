@@ -5,14 +5,29 @@ export type PageMeta = { title: string; description: string; indexable?: boolean
 
 export const PAGES = {
   "/": {
-    title: "RIMARC AI · AI Voice Agents & Workflow Automation",
+    title: "RIMARC AI · AI Agents & Business Automation",
     description:
-      "RIMARC AI builds AI voice agents and workflow automation. Our AI voice sales agent calls every new lead within a minute, captures requirements and books meetings. Try the live demo.",
+      "RIMARC AI builds AI agents and business automation. RIMARC Voice calls every new lead within a minute, qualifies them and books the meeting. Watch the video and hear real calls.",
+  },
+  "/solutions/voice-agent/real-estate": {
+    title: "AI Voice Agent for Real Estate · RIMARC Voice",
+    description:
+      "RIMARC Voice calls every property enquiry within a minute, qualifies the buyer and books the meeting with your advisor. Hear a real demo call.",
+  },
+  "/solutions/voice-agent/healthcare": {
+    title: "AI Voice Agent for Healthcare · RIMARC Voice",
+    description:
+      "RIMARC Voice calls patient enquiries back fast and books the right appointment at a time that suits them. Try a live demo call.",
+  },
+  "/solutions/voice-agent/e-commerce": {
+    title: "AI Voice Agent for E-commerce · RIMARC Voice",
+    description:
+      "RIMARC Voice calls customers to confirm orders and answer common questions in English, Hindi or Hinglish. Try a live demo call.",
   },
   "/demos/ai-voice-sales-agent": {
-    title: "AI Voice Sales Agent · Live Demo · RIMARC AI",
+    title: "RIMARC Voice · Live Demo · RIMARC AI",
     description:
-      "Enter your details and get a live call from our AI voice sales agent within a minute. It speaks English and Hinglish, answers questions and books a meeting at your time.",
+      "Enter your details and get a live call from RIMARC Voice, our AI voice agent, within a minute. It speaks English and Hinglish, answers questions and books a meeting at your time.",
   },
   "/about": {
     title: "About · RIMARC AI",

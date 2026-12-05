@@ -1,19 +1,34 @@
 import { Link } from "react-router";
-import { ArrowRight, KeyRound, Lock, ShieldCheck, UserCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  ChartLine,
+  CirclePlay,
+  KeyRound,
+  Lock,
+  Rocket,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Stethoscope,
+  UserCheck,
+  Wrench,
+  LineChart,
+} from "lucide-react";
 import Picture from "../components/Picture";
-import PhoneMockup from "../components/PhoneMockup";
 import { Arc, Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
-import WhatItSolves from "../sections/WhatItSolves";
 import HeroAnimation from "../components/HeroAnimation";
+import { SOLUTIONS } from "../data/solutions";
 
 export default function Home() {
   usePageMeta("/");
   return (
     <>
       <Hero />
-      <WhatItSolves />
-      <VoiceSpotlight />
+      <ProductVideo />
+      <Solutions />
+      <HowWeWork />
       <Trust />
       <ClosingCta />
     </>
@@ -25,25 +40,25 @@ function Hero() {
     <section className="container-page grid items-center gap-14 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
       <div>
         <Reveal>
-          <Eyebrow>AI automation · Agentic AI</Eyebrow>
+          <Eyebrow>AI agents · Business automation</Eyebrow>
           <h1 className="display mt-6 text-[52px] sm:text-[72px] lg:text-[88px]">
             Automate <span className="arc-text font-normal">Beyond</span> Limits.
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            AI agents, workflow automation and intelligent integrations that turn complex business processes into
-            efficient, connected workflows.
+            AI agents that take repetitive work off your team: calling and qualifying leads, booking meetings,
+            updating your CRM and following up. Starting with RIMARC Voice.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/demos/ai-voice-sales-agent" className="btn-primary" data-demo-cta="">
-              Try a Live Demo <ArrowRight size={17} />
-            </Link>
-            <Link to="/demos/ai-voice-sales-agent#how-it-works" className="btn-secondary">
-              See how it works
+            <a href="#video" className="btn-primary">
+              <CirclePlay size={18} /> Watch the 2-minute video
+            </a>
+            <Link to="/demos/ai-voice-sales-agent" className="btn-secondary" data-demo-cta="">
+              Try a live demo <ArrowRight size={17} />
             </Link>
           </div>
           <p className="mt-8 flex items-center gap-2.5 text-[14px] text-muted">
             <span className="pulse-dot h-2 w-2 rounded-full bg-arc-teal" aria-hidden="true" />
-            Live now: get a call from our AI voice agent within a minute.
+            Live now: RIMARC Voice for real estate, healthcare and e-commerce.
           </p>
         </Reveal>
       </div>
@@ -55,54 +70,118 @@ function Hero() {
   );
 }
 
-function VoiceSpotlight() {
+function ProductVideo() {
   return (
-    <section id="voice" className="container-page scroll-mt-28">
-      <Reveal>
-        <div className="card relative overflow-hidden px-6 pb-10 pt-24 sm:px-12 sm:pt-20 lg:px-14 lg:pb-14">
-          <Arc className="pointer-events-none absolute left-8 right-8 top-5 h-12 w-[calc(100%-4rem)] sm:h-20" />
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium">
-                <span className="pulse-dot h-2 w-2 rounded-full bg-arc-teal" aria-hidden="true" />
-                Voice AI · Live demo
-              </span>
-              <h2 className="heading mt-6 text-[40px] sm:text-[52px]">AI Voice Sales Agent</h2>
-              <p className="mt-4 max-w-lg text-lg text-muted">
-                Fill a short form and our AI agent calls you within a minute. It understands your needs, answers your
-                questions and books a meeting, just as it would with a real lead.
-              </p>
-              <ol className="mt-8 grid gap-3 sm:grid-cols-3">
-                {["Enter your details", "Receive a call", "Meeting booked"].map((step, i) => (
-                  <li key={step} className="rounded-2xl border border-line bg-white px-4 py-4">
-                    <span className="text-[12px] font-semibold text-subtle">0{i + 1}</span>
-                    <p className="mt-1 text-[15px] font-medium">{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="relative">
-              <Picture
-                slug="demo-dubai-skyline"
-                alt="Dubai skyline at sunset with Burj Khalifa"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="aspect-[4/5] rounded-[1.5rem] sm:aspect-[5/6]"
-              />
-              <div className="absolute inset-0 rounded-[1.5rem] bg-gradient-to-t from-navy/55 via-navy/10 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <PhoneMockup className="scale-[0.8] sm:scale-90 lg:scale-95" />
-              </div>
-              <div className="absolute right-3 top-6 hidden max-w-[210px] rounded-2xl sm:block rounded-tr-sm bg-white px-4 py-3 text-[13px] shadow-[var(--shadow-float)] sm:right-5">
-                “Are you looking for investment or self-use?”
-              </div>
-              <div className="absolute bottom-6 left-3 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-[13px] font-medium text-white shadow-[var(--shadow-float)] sm:left-5">
-                Meeting booked ✓
-              </div>
-            </div>
-          </div>
+    <section id="video" className="container-page scroll-mt-28 pb-24 lg:pb-32">
+      <Reveal className="grid items-end gap-6 lg:grid-cols-2">
+        <div>
+          <Eyebrow>See it work</Eyebrow>
+          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">One lead, from enquiry to booked meeting.</h2>
+        </div>
+        <p className="max-w-lg text-lg text-muted lg:justify-self-end">
+          Watch RIMARC Voice call a new lead, handle a real conversation, book the meeting and log every detail for your
+          team, with no one lifting a finger.
+        </p>
+      </Reveal>
+      <Reveal delay={100}>
+        <div className="mt-12 overflow-hidden rounded-[var(--radius-card)] bg-navy shadow-[var(--shadow-float)]">
+          <video
+            className="block aspect-video w-full"
+            controls
+            playsInline
+            preload="none"
+            poster="/media/rimarc-voice-product-video-poster.jpg"
+            src="/media/rimarc-voice-product-video.mp4"
+            aria-label="RIMARC Voice product video"
+          />
         </div>
       </Reveal>
+    </section>
+  );
+}
+
+const ICONS = { "real-estate": Building2, healthcare: Stethoscope, "e-commerce": ShoppingBag, "sales-intelligence": ChartLine };
+
+function Solutions() {
+  return (
+    <section id="solutions" className="container-page scroll-mt-28 pb-24 lg:pb-32">
+      <Reveal className="grid items-end gap-6 lg:grid-cols-2">
+        <div>
+          <Eyebrow>Solutions</Eyebrow>
+          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">One agent, different flows.</h2>
+        </div>
+        <p className="max-w-lg text-lg text-muted lg:justify-self-end">
+          The same agent, set up for the way your industry sells. Pick yours to hear real calls.
+        </p>
+      </Reveal>
+      <div className="relative mt-14">
+        <Arc className="pointer-events-none absolute -top-6 left-4 right-4 hidden h-16 w-[calc(100%-2rem)] opacity-70 md:block" strokeWidth={2} />
+        <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SOLUTIONS.map((s, i) => {
+            const Icon = ICONS[s.slug as keyof typeof ICONS] ?? LineChart;
+            const live = s.status === "live";
+            return (
+              <Reveal key={s.slug} delay={i * 80}>
+                <Link
+                  to={s.path}
+                  className="card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:shadow-[var(--shadow-float)]"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-arc-violet">
+                      <Icon size={22} />
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
+                        live ? "bg-arc-teal/10 text-[#0F766E]" : "bg-surface text-muted"
+                      }`}
+                    >
+                      {live ? "Live" : "Coming soon"}
+                    </span>
+                  </span>
+                  <span className="mt-6 text-[13px] font-medium text-subtle">{s.product}</span>
+                  <span className="mt-1 text-xl font-semibold">{s.cardTitle}</span>
+                  <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.cardText}</span>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold">
+                    {live ? "Hear real calls" : "Get early access"}
+                    <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowWeWork() {
+  const steps = [
+    { icon: Search, title: "Understand your process", text: "We map how leads, calls and follow-ups work in your team today." },
+    { icon: Wrench, title: "Build and test", text: "We set up the agent and automations, and test them on real calls before launch." },
+    { icon: Rocket, title: "Go live", text: "Your leads start getting called, booked and logged, connected to your tools." },
+    { icon: LineChart, title: "Monitor and improve", text: "Every call is recorded and reviewed, and the rules stay in your control." },
+  ];
+  return (
+    <section className="container-page pb-24 lg:pb-32">
+      <Reveal>
+        <Eyebrow>How we work</Eyebrow>
+        <h2 className="heading mt-5 text-[36px] sm:text-[50px]">From first call to fully automated.</h2>
+      </Reveal>
+      <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(({ icon: Icon, title, text }, i) => (
+          <Reveal key={title} delay={i * 80}>
+            <li className="card h-full p-6">
+              <span className="flex items-center justify-between">
+                <Icon size={22} className="text-arc-violet" />
+                <span className="text-[13px] font-semibold text-subtle">0{i + 1}</span>
+              </span>
+              <p className="mt-4 font-semibold">{title}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }

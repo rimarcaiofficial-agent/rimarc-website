@@ -8,6 +8,7 @@ export const SITE = {
 
 // The demo is reached through the single "Try a Live Demo" button, so it isn't repeated in the menu.
 export const NAV = [
+  { label: "Solutions", to: "/#solutions" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
