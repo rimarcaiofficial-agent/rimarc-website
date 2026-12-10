@@ -12,15 +12,15 @@ Last full review: 28 Nov 2026.
 - **Pages:** `/` (home: hero, product video, solutions grid, how we work), three RIMARC Voice solution pages
   `/solutions/voice-agent/real-estate`, `/healthcare`, `/e-commerce` (call recordings + highlights),
   `/demos/ai-voice-sales-agent` (demo form + sample call), `/about`, `/contact`, `/privacy`, plus a 404 page. Unlisted helper page: `/email/signature.html` (Gmail signature).
-- **Code:** https://github.com/voiceagent-dev/rimarc-website (public), branch `main`.
+- **Code:** https://github.com/rimarcaiofficial-agent/rimarc-website (public), branch `main`. (Moved from `voiceagent-dev` on 10 Dec 2026; the old URL redirects.)
 
 ## 2. Accounts and services (who owns what)
 
 | Service | Account / location | What it does |
 |---|---|---|
 | Domain `rimarcai.com` + DNS | GoDaddy | Points the domain to GitHub Pages; holds verification TXT records |
-| Hosting | GitHub Pages, repo `voiceagent-dev/rimarc-website` | Serves the built site, free, HTTPS (Let's Encrypt), always on |
-| Code + auto-publish | GitHub `voiceagent-dev` | Every push to `main` rebuilds and publishes in ~2 min (Actions → "Publish website") |
+| Hosting | GitHub Pages, repo `rimarcaiofficial-agent/rimarc-website` | Serves the built site, free, HTTPS (Let's Encrypt), always on |
+| Code + auto-publish | GitHub `rimarcaiofficial-agent` (the rimarcaiofficial@gmail.com account) | Every push to `main` rebuilds and publishes in ~2 min (Actions → "Publish website") |
 | Official email | `rimarcaiofficial@gmail.com` (free Gmail) | Contact address on the site, receives lead alerts, owns the sheet and script |
 | Form storage | Google Sheet **"RIMARC Website Demo Leads"** in rimarcaiofficial's Drive, tabs `Leads` and `Contact` | One row per demo request / contact message |
 | Form handler | Apps Script project **"RIMARC demo leads"**, bound to that sheet, deployed as a Web app (Execute as: Me, Access: Anyone) | Validates entries, saves rows, emails alerts |
@@ -35,7 +35,7 @@ and its script deployment (archived), the Urban Acres Search Console access (rem
 | Type | Name | Value | Purpose |
 |---|---|---|---|
 | A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 | GitHub Pages |
-| CNAME | www | voiceagent-dev.github.io | GitHub Pages |
+| CNAME | www | voiceagent-dev.github.io (still works after the move; can be changed to rimarcaiofficial-agent.github.io) | GitHub Pages |
 | TXT | @ | google-site-verification=fbbSQT6twTpb-fWjF8vZy5XuJcABgmEq-1_t0is-kPs | Search Console ownership (rimarcaiofficial). Removing it removes ownership. |
 | TXT | @ | canva-domain-verify=… | Canva |
 | TXT | _dmarc | GoDaddy default | Email policy for the domain (no mailboxes on the domain today) |
@@ -116,9 +116,7 @@ a green tick, then hard-refresh the site (Cmd + Shift + R). Nothing else is need
 | Add a solution | New entry in `client/src/data/solutions.ts`, its path in `client/src/data/seo.ts` and a route in `client/src/App.tsx` |
 | Text on a page | `client/src/pages/*.tsx` (home sections also in `client/src/sections/`) |
 | Page title / Google description | `client/src/data/seo.ts` |
-| Contact email, LinkedIn, menu | `client/src/data/solutions.ts` | Every solution card and page: status (live / soon), copy, call recordings (audio, transcript, highlights) and upcoming recording slots |
-| `client/public/media/` | Product video + poster, and call recordings under `calls/` (MP3) |
-| `client/src/data/site.ts` |
+| Contact email, LinkedIn, menu | `client/src/data/site.ts` |
 | Form options | `client/src/data/formOptions.ts` **and** the lists at the top of `google-sheets/demo-leads.gs` (then redeploy the script) |
 | Colours, fonts, button styles | `client/src/styles/index.css` (`@theme` tokens, `@utility` classes) |
 | New page | Add a route in `client/src/App.tsx`, a page in `client/src/pages/`, an entry in `client/src/data/seo.ts` (the sitemap updates itself) |
@@ -153,12 +151,12 @@ Only if a **new** deployment is created does the URL change; then update `VITE_L
 ## 8. Working from another Claude Code session
 
 - **Claude Code on the web / app (claude.ai/code):** start a new session and choose the repository
-  `voiceagent-dev/rimarc-website`. The Claude GitHub App must be installed on the `voiceagent-dev`
+  `rimarcaiofficial-agent/rimarc-website`. The Claude GitHub App must be installed on the `rimarcaiofficial-agent`
   account with access to this repo (GitHub → Settings → Applications → Claude → Configure) so the
   session can push. This file loads automatically; just describe the change.
-- **Claude Code on your computer:** `git clone https://github.com/voiceagent-dev/rimarc-website.git`,
+- **Claude Code on your computer:** `git clone https://github.com/rimarcaiofficial-agent/rimarc-website.git`,
   `cd rimarc-website`, `npm ci`, then run `claude` in that folder. Pushing needs your computer to be
-  signed in to GitHub as voiceagent-dev (for example `gh auth login`).
+  signed in to GitHub as rimarcaiofficial-agent (for example `gh auth login`).
 - Things a session cannot do for you (needs your login): GoDaddy DNS, Google Apps Script deploys,
   Search Console, Gmail settings, GitHub repository settings.
 
@@ -178,6 +176,5 @@ Only if a **new** deployment is created does the URL change; then update `VITE_L
 - Google indexing: "Discovered – currently not indexed" (new domain). Use Pages → Validate fix and
   URL inspection → Request indexing for `/` and `/demos/ai-voice-sales-agent`; add links from LinkedIn,
   Instagram, a Google Business Profile and directories.
-- `SITE.linkedin` in `client/src/data/site.ts` is a placeholder URL; replace it with the real company page.
 - Live AI calls: when a working phone line exists, an n8n workflow can watch the sheet for new rows and
   start the Vapi call (see `n8n/`), with no change to the website.
