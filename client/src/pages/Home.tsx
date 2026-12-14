@@ -71,7 +71,7 @@ function Hero() {
               <CirclePlay size={18} /> Watch the solution videos
             </a>
             <Link to="/demos/ai-voice-sales-agent" className="btn-secondary" data-demo-cta="">
-              Try a live demo <ArrowRight size={17} />
+              Book a demo call <ArrowRight size={17} />
             </Link>
           </div>
           <p className="mt-8 flex items-center gap-2.5 text-[14px] text-muted">
@@ -359,10 +359,10 @@ function HowWeWork() {
 
 function Trust() {
   const points = [
-    { icon: Lock, title: "Encrypted in transit", text: "Every page and form runs over HTTPS with strict security headers." },
-    { icon: UserCheck, title: "Consent first", text: "We only call people who ask for a call, once, and never for marketing." },
-    { icon: KeyRound, title: "Secrets stay on the server", text: "API keys and credentials never reach the browser." },
-    { icon: ShieldCheck, title: "Minimal data", text: "We collect only what the demo needs and don't sell or share it." },
+    { icon: UserCheck, title: "Says it's an AI, every time", text: "Every call opens by saying it's an AI assistant and that the call is recorded." },
+    { icon: ShieldCheck, title: "Calls only people who asked", text: "Only leads who enquired with you are called, within permitted hours. Do-not-call requests are honoured the same day." },
+    { icon: Lock, title: "Your data stays yours", text: "Each client's data is kept separate, encrypted and access-controlled, with a retention period you agree." },
+    { icon: KeyRound, title: "Built for your region", text: "HIPAA mode for US clinics, and UAE DNCR and India TRAI DND rules built in." },
   ];
   return (
     <section className="container-page py-28 lg:py-36">
@@ -415,7 +415,7 @@ function ClosingCta() {
             </h2>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Link to="/demos/ai-voice-sales-agent" className="btn bg-white text-ink hover:-translate-y-0.5" data-demo-cta="">
-                Try a Live Demo <ArrowRight size={17} />
+                Book a demo call <ArrowRight size={17} />
               </Link>
               <Link to="/contact" className="btn border border-white/30 text-white hover:border-white/60">
                 Contact Us

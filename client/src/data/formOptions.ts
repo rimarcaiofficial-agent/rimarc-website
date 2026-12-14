@@ -1,4 +1,5 @@
-// Must match server/src/lib/schemas.ts. The server rejects any other value.
+// Must match the lists at the top of google-sheets/demo-leads.gs. The script rejects any other value.
+export const INDUSTRIES = ["Real estate", "Clinic", "Other"] as const;
 export const LOCATIONS = ["India", "USA", "UK", "Middle East"] as const;
 export const PURPOSES = ["Investment", "Self-use (to live in)", "Holiday home", "Both investment and self-use"] as const;
 export const CONFIGURATIONS = [

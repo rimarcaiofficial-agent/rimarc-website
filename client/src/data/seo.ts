@@ -20,9 +20,9 @@ export const PAGES = {
       "RIMARC Voice calls every patient enquiry within a minute, answers from your clinic's information and books the consultation. Watch the video and hear a real call.",
   },
   "/demos/ai-voice-sales-agent": {
-    title: "RIMARC Voice · Live Demo · RIMARC AI",
+    title: "Book a Demo Call · RIMARC Voice · RIMARC AI",
     description:
-      "Enter your details and get a live call from RIMARC Voice, our AI voice agent, within a minute. It speaks English and Hinglish, answers questions and books a meeting at your time.",
+      "Request a demo call from RIMARC Voice, our AI voice agent for real estate and clinics. We'll schedule a time with you, then Florence calls you and books a meeting, live.",
   },
   "/about": {
     title: "About · RIMARC AI",

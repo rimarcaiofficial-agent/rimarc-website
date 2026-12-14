@@ -38,7 +38,7 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
                 </a>
               ) : (
                 <Link to="/demos/ai-voice-sales-agent" className="btn-primary" data-demo-cta="">
-                  Try a live demo <ArrowRight size={17} />
+                  Book a demo call <ArrowRight size={17} />
                 </Link>
               )}
               <a href="#calls" className="btn-secondary">
@@ -120,7 +120,7 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
                   We're recording them now. Want to hear the agent first? Get a live call in under a minute.
                 </p>
                 <Link to="/demos/ai-voice-sales-agent" className="btn mt-7 bg-white text-ink hover:-translate-y-0.5" data-demo-cta="">
-                  Try a live demo <ArrowRight size={17} />
+                  Book a demo call <ArrowRight size={17} />
                 </Link>
               </div>
             </Reveal>

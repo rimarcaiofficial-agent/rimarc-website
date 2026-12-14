@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowLeft, CalendarClock, Languages, MessagesSquare } from "lucide-react";
+import { ArrowLeft, CalendarClock, MailCheck, MessagesSquare } from "lucide-react";
 import DemoCallForm from "../components/DemoCallForm";
 import Picture from "../components/Picture";
 import { Eyebrow, Reveal, Waveform } from "../components/Brand";
@@ -9,21 +9,18 @@ type Line =
   | { kind: "agent" | "you"; text: string }
   | { kind: "tag"; icon: typeof MessagesSquare; label: string; note: string };
 
-// A sample call. The labels mark the three things the agent is doing at that moment.
+// Lines from the real Raghav demo call (fictional project and prospect). Tags mark what the agent is doing.
 const transcript: Line[] = [
-  { kind: "agent", text: "Hi, this is Rahul. Am I speaking with Stevie?" },
-  { kind: "you", text: "Yes, speaking." },
-  { kind: "agent", text: "Thanks for your enquiry. I see you're looking at a two bedroom for investment, right?" },
-  { kind: "you", text: "Yes. When is the handover?" },
-  { kind: "agent", text: "Handover is planned for the fourth quarter of 2029." },
-  { kind: "tag", icon: MessagesSquare, label: "Understands your needs", note: "Confirms the form details and answers from project facts" },
-  { kind: "you", text: "Achha, payment plan kya hai?" },
-  { kind: "agent", text: "Bahut achha question hai. Exact payment plan hamare advisor aapko Google Meet pe share karenge." },
-  { kind: "tag", icon: Languages, label: "Speaks your language", note: "Switches to Hinglish the moment you do" },
-  { kind: "you", text: "Theek hai, ek ghante baad call kar lo." },
-  { kind: "agent", text: "Toh confirm kar leta hoon: aaj, 5:15 PM, Google Meet. Sahi hai?" },
-  { kind: "you", text: "Haan, sahi hai." },
-  { kind: "tag", icon: CalendarClock, label: "Books at your time", note: "Turns “in an hour” into an exact, confirmed slot" },
+  { kind: "agent", text: "Hi, this is Florence, an AI assistant calling on behalf of Elvaris Group. This call is recorded for quality." },
+  { kind: "agent", text: "You'd inquired about the Larkspur Towers in Downtown Dubai. Looking at a 3-bedroom for investment. Is that right?" },
+  { kind: "you", text: "Yes, that's right. I'm looking at a 3-bedroom, mainly as an investment." },
+  { kind: "tag", icon: MessagesSquare, label: "Knows the lead before asking", note: "Confirms the form details instead of asking again" },
+  { kind: "you", text: "Weekdays are busy for me. Maybe this coming Sunday?" },
+  { kind: "agent", text: "Sure. Would 10:00 AM or 12:00 PM be better on Sunday?" },
+  { kind: "you", text: "Let's keep it at 10 AM." },
+  { kind: "tag", icon: CalendarClock, label: "Books at your time", note: "Turns “maybe Sunday” into an exact, confirmed slot" },
+  { kind: "agent", text: "I'll send the Google Meet link to your email. Is it R-A-G-H-A-V at gmail dot com?" },
+  { kind: "tag", icon: MailCheck, label: "Gets the details right", note: "Spells the email back before the invite goes out" },
 ];
 
 export default function VoiceDemo() {
@@ -34,20 +31,20 @@ export default function VoiceDemo() {
         <nav aria-label="Breadcrumb" className="text-[14px] text-muted">
           <Link to="/" className="hover:text-ink">Home</Link>
           <span className="mx-2">/</span>
-          <span className="text-ink">RIMARC Voice live demo</span>
+          <span className="text-ink">Book a demo call</span>
         </nav>
         <div className="mt-8 grid items-end gap-6 lg:grid-cols-2">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium">
               <span className="pulse-dot h-2 w-2 rounded-full bg-arc-teal" aria-hidden="true" />
-              LIVE DEMO · Voice AI
+              DEMO CALL · RIMARC Voice
             </span>
-            <h1 className="display mt-6 text-[44px] sm:text-[64px]">Get a live call from our AI sales agent.</h1>
+            <h1 className="display mt-6 text-[44px] sm:text-[64px]">Hear RIMARC Voice call you.</h1>
           </Reveal>
           <Reveal delay={100}>
             <p className="max-w-lg text-lg text-muted lg:justify-self-end">
-              Enter your details and our AI agent will call you, understand your requirements, answer questions about a
-              Dubai sea-view residential project and book a meeting.
+              Tell us about your business and we'll set up a demo call at a time that suits you. Florence, our AI assistant,
+              calls you as one of your leads would be called, and books a meeting, live.
             </p>
           </Reveal>
         </div>
@@ -63,7 +60,7 @@ export default function VoiceDemo() {
             <Picture slug="demo-show-apartment" alt="A bright, modern apartment living room" sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full opacity-45" />
             <div className="absolute inset-0 bg-gradient-to-br from-navy/90 via-navy/70 to-[#3b1d6e]/70" />
             <div className="relative p-7 sm:p-9">
-              <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-white/60">What happens on the call</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-white/60">From a real demo call</p>
               <Waveform bars={30} className="mt-4" />
               <ul className="mt-6 space-y-3">
                 {transcript.map((m, i) =>
@@ -105,10 +102,10 @@ export default function VoiceDemo() {
           <Eyebrow>How it works</Eyebrow>
           <ol className="mt-8 grid gap-6 md:grid-cols-4">
             {[
-              ["Form submitted", "Your details go securely to our server."],
-              ["AI agent calls you", "A voice agent calls your number within a minute."],
-              ["Meeting booked", "It confirms a time that suits you and your email."],
-              ["Sales team notified", "A summary reaches the advisor, ready for the meeting."],
+              ["You request a demo", "Fill in the form. It takes 30 seconds."],
+              ["We set up a time", "We get back to you within one working day to agree a time."],
+              ["Florence calls you", "Our AI assistant calls you, answers questions and books a meeting, live."],
+              ["See the results", "We show you the call summary and recording your team would receive."],
             ].map(([t, d], i) => (
               <li key={t} className="relative">
                 <span className="arc-text text-[34px] font-light">0{i + 1}</span>

@@ -68,7 +68,7 @@ function Header() {
             aria-hidden={!ctaVisible}
             tabIndex={ctaVisible ? undefined : -1}
           >
-            Try a Live Demo
+            Book a demo call
           </Link>
         </div>
         <button
@@ -92,7 +92,7 @@ function Header() {
             ))}
             {pathname !== DEMO_PATH && (
               <Link to={DEMO_PATH} className="btn-primary mt-6">
-                Try a Live Demo <ArrowRight size={16} />
+                Book a demo call <ArrowRight size={16} />
               </Link>
             )}
           </nav>
@@ -115,7 +115,7 @@ function Footer() {
         <nav aria-label="Footer" className="flex flex-col gap-3 text-[15px]">
           <p className="mb-1 text-[12px] font-medium uppercase tracking-[0.16em] text-subtle">Explore</p>
           <Link to={DEMO_PATH} className="w-fit text-ink/80 hover:text-ink">
-            Live demo
+            Book a demo call
           </Link>
           {NAV.map((item) => (
             <Link key={item.to} to={item.to} className="w-fit text-ink/80 hover:text-ink">
