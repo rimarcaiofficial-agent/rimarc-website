@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, AudioLines, CalendarCheck2, ClipboardList, PhoneCall, UserRoundCheck } from "lucide-react";
+import { ArrowRight, AudioLines, CalendarCheck2, CheckCircle2, CirclePlay, ClipboardList, Download, FileText, PhoneCall, UserRoundCheck } from "lucide-react";
 import CallPlayer, { UpcomingCall } from "../components/CallPlayer";
 import { Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
@@ -39,16 +39,49 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
           <Reveal delay={100}>
             <p className="max-w-lg text-lg text-muted">{s.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/demos/ai-voice-sales-agent" className="btn-primary" data-demo-cta="">
-                Try a live demo <ArrowRight size={17} />
-              </Link>
+              {s.video ? (
+                <a href="#video" className="btn-primary">
+                  <CirclePlay size={17} /> Watch the video
+                </a>
+              ) : (
+                <Link to="/demos/ai-voice-sales-agent" className="btn-primary" data-demo-cta="">
+                  Try a live demo <ArrowRight size={17} />
+                </Link>
+              )}
               <a href="#calls" className="btn-secondary">
                 <AudioLines size={17} /> Hear a real call
               </a>
+              {s.useCase && (
+                <a href="#use-case" className="btn-secondary">
+                  <FileText size={17} /> Use case
+                </a>
+              )}
             </div>
           </Reveal>
         </div>
       </section>
+
+      {s.video && (
+        <section id="video" className="container-page scroll-mt-28 pb-24">
+          <Reveal>
+            <Eyebrow>Product video · {s.video.length}</Eyebrow>
+            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">See the whole flow, from enquiry to booked.</h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="mt-10 overflow-hidden rounded-[var(--radius-card)] bg-navy shadow-[var(--shadow-float)]">
+              <video
+                className="block aspect-video w-full"
+                controls
+                playsInline
+                preload="none"
+                poster={s.video.poster}
+                src={s.video.src}
+                aria-label={`RIMARC Voice for ${s.industry.toLowerCase()} product video`}
+              />
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       <section className="container-page pb-20">
         <Reveal>
@@ -111,13 +144,51 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
         </div>
       </section>
 
+
+      {s.useCase && (
+        <section id="use-case" className="container-page scroll-mt-28 pb-24">
+          <Reveal>
+            <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-navy p-8 text-white sm:p-12 lg:grid-cols-[0.8fr_1.2fr]">
+              <a href={s.useCase.pdf} target="_blank" rel="noopener" className="group relative mx-auto block w-full max-w-[300px]">
+                <div className="absolute inset-x-6 -bottom-3 top-3 rounded-2xl bg-white/10" aria-hidden="true" />
+                <div className="relative aspect-[1/1.414] rounded-2xl bg-white p-6 text-ink shadow-[var(--shadow-float)] transition group-hover:-translate-y-1">
+                  <div className="h-1.5 w-full rounded-full bg-gradient-to-r from-arc-orange via-arc-pink to-arc-teal" />
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">Use case</p>
+                  <p className="mt-2 text-[22px] font-semibold leading-tight">{s.useCase.title}</p>
+                  <div className="mt-6 grid gap-2" aria-hidden="true">
+                    {[90, 75, 82, 60, 70].map((w) => (
+                      <span key={w} className="h-2 rounded-full bg-line" style={{ width: `${w}%` }} />
+                    ))}
+                  </div>
+                  <p className="absolute bottom-6 left-6 text-[12px] font-semibold text-muted">RIMARC AI · {s.useCase.pages} pages</p>
+                </div>
+              </a>
+              <div>
+                <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/60">Download the use case</p>
+                <h2 className="heading mt-4 text-[32px] sm:text-[44px]">Everything your team needs to decide.</h2>
+                <ul className="mt-6 grid gap-3">
+                  {s.useCase.inside.map((x) => (
+                    <li key={x} className="flex items-start gap-3 text-[16px] text-white/85">
+                      <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-arc-teal" /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <a href={s.useCase.pdf} target="_blank" rel="noopener" className="btn mt-8 bg-white text-ink hover:-translate-y-0.5">
+                  <Download size={17} /> Download PDF · {s.useCase.pages} pages
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {s.slug === "real-estate" ? (
         <WhatItSolves />
       ) : (
         <section className="container-page pb-24">
           <Reveal>
             <Eyebrow>How it works</Eyebrow>
-            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">From enquiry to booked, without the busywork.</h2>
+            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">From enquiry to booked, automatically.</h2>
           </Reveal>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ icon: Icon, title, text }, i) => (

@@ -38,6 +38,12 @@ export type Solution = {
   pains: { title: string; text: string }[];
   recordings: Recording[];
   upcoming: UpcomingRecording[];
+  /** Product video shown big on the solution page. */
+  video?: { src: string; poster: string; length: string };
+  /** Downloadable use-case document. */
+  useCase?: { pdf: string; title: string; pages: number; inside: string[] };
+  /** Content for the large tile on the home page. */
+  feature?: { tagline: string; points: string[]; accent: "orange" | "violet"; flow: [string, string, string] };
 };
 
 const raghav: Recording = {
@@ -111,6 +117,48 @@ const raghav: Recording = {
   ],
 };
 
+const stephanie: Recording = {
+  id: "clinic-stephanie",
+  title: "Dental implant enquiry to booked consultation",
+  label: "Demo call · fictional clinic and patient",
+  audio: "/media/calls/clinic-stephanie-demo.mp3",
+  duration: 98.5,
+  language: "English",
+  outcome: "Consultation booked",
+  agentName: "Florence",
+  prospectName: "Stephanie",
+  summary:
+    "Stephanie lost a tooth last week and wants to start this week. A consultation with Dr. Emily Carter at the downtown clinic was booked for Friday, 18 December, at 6:00 PM, with a text confirmation.",
+  highlights: [
+    { at: 0.6, title: "Says it's an AI, and the call is recorded", text: "An honest, compliant opening in the first sentence.", quote: "“This call is recorded for quality.”" },
+    { at: 9.57, title: "Knows the enquiry already", text: "Brings up dental implants and the lost tooth from the form, then explains the first step.", quote: "“I see you mentioned you lost a tooth; is that right?”" },
+    { at: 42.35, title: "Turns “Thursday or Friday” into an exact slot", text: "Picks up the urgency, then reads back doctor, branch, date and time.", quote: "“Friday, December 18, at 6:00 PM. Is that right?”" },
+    { at: 61.85, title: "Confirms by text, and preps the patient", text: "Asks before texting the confirmation with a map link, and reminds her to bring X-rays.", quote: "“Please bring any old records or X-rays you have.”" },
+    { at: 84.76, title: "Answers from the clinic's own information", text: "Gives the doctor's experience from the approved profile and leaves the rest to the consultation.", quote: "“Dr. Emily Carter is an implant dentist with 14 years' experience.”" },
+  ],
+  transcript: [
+    { start: 0.6, speaker: "agent", text: "Hi, this is Florence, Sereva Clinic's AI assistant. This call is recorded for quality. Am I speaking with Stephanie?" },
+    { start: 7.4, speaker: "prospect", text: "Yes, this is Stephanie." },
+    { start: 9.57, speaker: "agent", text: "Thanks, Stephanie. You'd inquired with us about dental implants. Is this a good time for 2 minutes?" },
+    { start: 15.34, speaker: "prospect", text: "Yes, sure. Go ahead." },
+    { start: 17.71, speaker: "agent", text: "Great. We see a lot of patients for implants, and it starts with a short consultation and scan with our implant specialist. I see you mentioned you lost a tooth; is that right?" },
+    { start: 27.61, speaker: "prospect", text: "Yes, that's right. I lost a tooth last week, and I'd like to get it sorted soon." },
+    { start: 33.47, speaker: "agent", text: "I understand. How soon were you hoping to get started?" },
+    { start: 36.76, speaker: "prospect", text: "As soon as possible, ideally this week. Thursday or Friday would work for me." },
+    { start: 42.35, speaker: "agent", text: "Sure, Friday could work. What time would suit you?" },
+    { start: 45.5, speaker: "prospect", text: "My mornings are full of meetings, so evening is better. Around 6 o'clock would be perfect." },
+    { start: 51.97, speaker: "agent", text: "Sure. Just to confirm, a consultation with Dr. Carter at our downtown clinic on Friday, December 18, at 6:00 PM. Is that right?" },
+    { start: 59.47, speaker: "prospect", text: "Yes, that's perfect." },
+    { start: 61.85, speaker: "agent", text: "Great. I'll text the confirmation to this number, with the address and a map link. Is that okay?" },
+    { start: 67.4, speaker: "prospect", text: "Yes, please. That works." },
+    { start: 69.68, speaker: "agent", text: "Perfect. You're booked. You'll get the text confirmation shortly. Please bring any old records or X-rays you have. Do you have any questions for me?" },
+    { start: 78.46, speaker: "prospect", text: "Just one. Could you tell me a little about the doctor? How experienced is she with implants?" },
+    { start: 84.76, speaker: "agent", text: "Of course. Dr. Emily Carter is an implant dentist with 14 years' experience. The doctor can tell you more at your consultation. Anything else?" },
+    { start: 93.39, speaker: "prospect", text: "No, that's all. Thank you so much, Florence." },
+    { start: 97.23, speaker: "agent", text: "Thank you. Have a great day." },
+  ],
+};
+
 export const SOLUTIONS: Solution[] = [
   {
     slug: "real-estate",
@@ -129,6 +177,19 @@ export const SOLUTIONS: Solution[] = [
       { title: "Notes get lost", text: "What the buyer said on the first call rarely reaches the advisor who meets them." },
     ],
     recordings: [raghav],
+    video: { src: "/media/rimarc-voice-product-video.mp4", poster: "/media/rimarc-voice-real-estate-poster.jpg", length: "3 min" },
+    useCase: {
+      pdf: "/media/use-cases/rimarc-voice-real-estate-use-case.pdf",
+      title: "RIMARC Voice for Real Estate",
+      pages: 11,
+      inside: ["Who it's built for and where leads drop out", "The 8 steps from enquiry to booked meeting", "Revenue impact, with a worked example", "UAE and India calling rules, timeline and pricing"],
+    },
+    feature: {
+      tagline: "Every property enquiry called within a minute, qualified and booked with your advisor.",
+      points: ["Calls in English, Hindi and Hinglish", "Books video calls and site visits", "Advisor briefed before the meeting"],
+      accent: "orange",
+      flow: ["Meta ad enquiry", "Called in 1 min", "Meeting booked"],
+    },
     upcoming: [
       { id: "re-hinglish", title: "Prospect switches to Hinglish", note: "Recording coming soon" },
       { id: "re-busy", title: "Busy prospect asks for a callback", note: "Recording coming soon" },
@@ -139,27 +200,40 @@ export const SOLUTIONS: Solution[] = [
     path: "/solutions/voice-agent/healthcare",
     status: "live",
     product: "RIMARC Voice",
-    industry: "Healthcare",
-    cardTitle: "AI voice agent for healthcare",
-    cardText: "Calls patient enquiries back fast and books the right appointment at a time that suits them.",
-    heroTitle: "Every patient enquiry answered, every slot confirmed.",
+    industry: "Clinics",
+    cardTitle: "AI voice agent for clinics",
+    cardText: "Calls every patient enquiry within a minute, answers from your clinic's information and books the consultation.",
+    heroTitle: "Every patient enquiry turned into a booked consultation.",
     heroText:
-      "RIMARC Voice calls new patient enquiries, books the right appointment at a time that suits them and confirms it, so your front desk can focus on the patients in front of them.",
+      "RIMARC Voice calls new patient enquiries within a minute, answers from your clinic's approved information, books the consultation and calls again before the visit. It never gives medical advice.",
     pains: [
-      { title: "Missed enquiries", text: "When the front desk is busy, callbacks slip and patients book elsewhere." },
-      { title: "No-shows", text: "Appointments without a confirmation or reminder leave empty slots in the day." },
-      { title: "Busy front desk", text: "Staff spend hours on routine scheduling calls instead of patient care." },
+      { title: "Paid enquiries wait", text: "Healthcare practices take about 2 hours to call a new lead back. By then, patients have called another clinic." },
+      { title: "The front desk is stretched", text: "Walk-ins, billing and phones come first, so evening and weekend enquiries wait." },
+      { title: "Booked patients don't show", text: "Each missed consultation costs you a slot and, often, a patient." },
     ],
-    recordings: [],
+    recordings: [stephanie],
     upcoming: [
-      { id: "hc-booking", title: "New patient books a consultation", note: "Recording coming soon" },
-      { id: "hc-reschedule", title: "Patient reschedules an appointment", note: "Recording coming soon" },
+      { id: "hc-reminder", title: "Reminder call the day before the visit", note: "Recording coming soon" },
+      { id: "hc-later", title: "Patient asks to be called back later", note: "Recording coming soon" },
     ],
+    video: { src: "/media/rimarc-voice-clinics-video.mp4", poster: "/media/rimarc-voice-clinics-video-poster.jpg", length: "4 min" },
+    useCase: {
+      pdf: "/media/use-cases/rimarc-voice-clinics-use-case.pdf",
+      title: "RIMARC Voice for Clinics",
+      pages: 12,
+      inside: ["Built for IVF, dental, hair and skin clinics", "The 9 steps from enquiry to booked consultation", "Revenue impact, with an illustrative IVF clinic", "HIPAA mode for US clinics, timeline and pricing"],
+    },
+    feature: {
+      tagline: "Every patient enquiry called within a minute, answered from your clinic's information and booked.",
+      points: ["Never gives medical advice", "Reminder calls cut no-shows", "HIPAA mode for US clinics"],
+      accent: "violet",
+      flow: ["Google ad enquiry", "Called in 1 min", "Consultation booked"],
+    },
   },
   {
     slug: "e-commerce",
     path: "/solutions/voice-agent/e-commerce",
-    status: "live",
+    status: "soon",
     product: "RIMARC Voice",
     industry: "E-commerce",
     cardTitle: "AI voice agent for e-commerce",
@@ -194,5 +268,6 @@ export const SOLUTIONS: Solution[] = [
   },
 ];
 
+export const FEATURED_SOLUTIONS = SOLUTIONS.filter((s) => s.feature);
 export const LIVE_SOLUTIONS = SOLUTIONS.filter((s) => s.status === "live");
 export const solutionByPath = (path: string) => SOLUTIONS.find((s) => s.path === path);

@@ -14,19 +14,22 @@ import {
   UserCheck,
   Wrench,
   LineChart,
+  Play,
+  CheckCircle2,
+  FileText,
+  AudioLines,
 } from "lucide-react";
 import Picture from "../components/Picture";
 import { Arc, Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
 import HeroAnimation from "../components/HeroAnimation";
-import { SOLUTIONS } from "../data/solutions";
+import { FEATURED_SOLUTIONS, SOLUTIONS, type Solution } from "../data/solutions";
 
 export default function Home() {
   usePageMeta("/");
   return (
     <>
       <Hero />
-      <ProductVideo />
       <Solutions />
       <HowWeWork />
       <Trust />
@@ -49,8 +52,8 @@ function Hero() {
             updating your CRM and following up. Starting with RIMARC Voice.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#video" className="btn-primary">
-              <CirclePlay size={18} /> Watch the 2-minute video
+            <a href="#solutions" className="btn-primary">
+              <CirclePlay size={18} /> Watch the solution videos
             </a>
             <Link to="/demos/ai-voice-sales-agent" className="btn-secondary" data-demo-cta="">
               Try a live demo <ArrowRight size={17} />
@@ -58,7 +61,7 @@ function Hero() {
           </div>
           <p className="mt-8 flex items-center gap-2.5 text-[14px] text-muted">
             <span className="pulse-dot h-2 w-2 rounded-full bg-arc-teal" aria-hidden="true" />
-            Live now: RIMARC Voice for real estate, healthcare and e-commerce.
+            Live now: RIMARC Voice for real estate and clinics.
           </p>
         </Reveal>
       </div>
@@ -70,88 +73,140 @@ function Hero() {
   );
 }
 
-function ProductVideo() {
-  return (
-    <section id="video" className="container-page scroll-mt-28 pb-24 lg:pb-32">
-      <Reveal className="grid items-end gap-6 lg:grid-cols-2">
-        <div>
-          <Eyebrow>See it work</Eyebrow>
-          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">One lead, from enquiry to booked meeting.</h2>
-        </div>
-        <p className="max-w-lg text-lg text-muted lg:justify-self-end">
-          Watch RIMARC Voice call a new lead, handle a real conversation, book the meeting and log every detail for your
-          team, with no one lifting a finger.
-        </p>
-      </Reveal>
-      <Reveal delay={100}>
-        <div className="mt-12 overflow-hidden rounded-[var(--radius-card)] bg-navy shadow-[var(--shadow-float)]">
-          <video
-            className="block aspect-video w-full"
-            controls
-            playsInline
-            preload="none"
-            poster="/media/rimarc-voice-product-video-poster.jpg"
-            src="/media/rimarc-voice-product-video.mp4"
-            aria-label="RIMARC Voice product video"
-          />
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 const ICONS = { "real-estate": Building2, healthcare: Stethoscope, "e-commerce": ShoppingBag, "sales-intelligence": ChartLine };
 
+const ACCENT = {
+  orange: { tint: "from-arc-orange/12 via-arc-pink/8 to-transparent", text: "text-arc-orange", ring: "ring-arc-orange/30" },
+  violet: { tint: "from-arc-violet/14 via-arc-teal/8 to-transparent", text: "text-arc-violet", ring: "ring-arc-violet/30" },
+};
+
 function Solutions() {
+  const soon = SOLUTIONS.filter((s) => s.status === "soon");
   return (
     <section id="solutions" className="container-page scroll-mt-28 pb-24 lg:pb-32">
       <Reveal className="grid items-end gap-6 lg:grid-cols-2">
         <div>
           <Eyebrow>Solutions</Eyebrow>
-          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">One agent, different flows.</h2>
+          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">Pick your industry. Watch it work.</h2>
         </div>
         <p className="max-w-lg text-lg text-muted lg:justify-self-end">
-          The same agent, set up for the way your industry sells. Pick yours to hear real calls.
+          Each solution has its own product video, a real demo call you can play and a use case you can download.
         </p>
       </Reveal>
-      <div className="relative mt-14">
-        <Arc className="pointer-events-none absolute -top-6 left-4 right-4 hidden h-16 w-[calc(100%-2rem)] opacity-70 md:block" strokeWidth={2} />
-        <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {SOLUTIONS.map((s, i) => {
-            const Icon = ICONS[s.slug as keyof typeof ICONS] ?? LineChart;
-            const live = s.status === "live";
-            return (
-              <Reveal key={s.slug} delay={i * 80}>
-                <Link
-                  to={s.path}
-                  className="card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:shadow-[var(--shadow-float)]"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-arc-violet">
+
+      <div className="mt-14 grid gap-8">
+        {FEATURED_SOLUTIONS.map((s, i) => (
+          <Reveal key={s.slug} delay={i * 80}>
+            <FeatureTile s={s} flip={i % 2 === 1} />
+          </Reveal>
+        ))}
+      </div>
+
+      {soon.length > 0 && (
+        <>
+          <Reveal className="mt-16 flex items-center gap-4">
+            <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-subtle">Coming soon</span>
+            <span className="h-px flex-1 bg-line" />
+          </Reveal>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {soon.map((s, i) => {
+              const Icon = ICONS[s.slug as keyof typeof ICONS] ?? LineChart;
+              return (
+                <Reveal key={s.slug} delay={i * 80}>
+                  <Link to="/contact" className="card group flex h-full items-start gap-5 p-6 transition hover:-translate-y-1">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-subtle">
                       <Icon size={22} />
                     </span>
-                    <span
-                      className={`rounded-full px-3 py-1 text-[12px] font-semibold ${
-                        live ? "bg-arc-teal/10 text-[#0F766E]" : "bg-surface text-muted"
-                      }`}
-                    >
-                      {live ? "Live" : "Coming soon"}
+                    <span className="flex-1">
+                      <span className="flex items-center gap-3">
+                        <span className="text-lg font-semibold">{s.cardTitle}</span>
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold text-muted">Coming soon</span>
+                      </span>
+                      <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{s.cardText}</span>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold">
+                        Get early access <ArrowRight size={15} className="transition group-hover:translate-x-1" />
+                      </span>
                     </span>
-                  </span>
-                  <span className="mt-6 text-[13px] font-medium text-subtle">{s.product}</span>
-                  <span className="mt-1 text-xl font-semibold">{s.cardTitle}</span>
-                  <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.cardText}</span>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold">
-                    {live ? "Hear real calls" : "Get early access"}
-                    <ArrowRight size={15} className="transition group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function FeatureTile({ s, flip }: { s: Solution; flip: boolean }) {
+  const f = s.feature!;
+  const a = ACCENT[f.accent];
+  const Icon = ICONS[s.slug as keyof typeof ICONS] ?? LineChart;
+  const call = s.recordings[0];
+  const mins = call ? `${Math.floor(call.duration / 60)}:${String(Math.round(call.duration % 60)).padStart(2, "0")}` : "";
+  return (
+    <article className={`relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br ${a.tint} bg-white`}>
+      <div className={`grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+        <Link to={`${s.path}#video`} className="group relative block" aria-label={`Watch the ${s.industry.toLowerCase()} product video`}>
+          <div className="relative">
+          <div className={`overflow-hidden rounded-[1.5rem] bg-navy shadow-[var(--shadow-float)] ring-1 ${a.ring}`}>
+            <img src={s.video?.poster} alt="" loading="lazy" className="aspect-video w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          </div>
+          <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-[13px] sm:bottom-4 sm:left-4 sm:gap-3 sm:py-2 sm:pl-2 sm:pr-5 sm:text-[15px] font-semibold text-navy shadow-[var(--shadow-float)] transition group-hover:scale-105">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white sm:h-11 sm:w-11">
+              <Play size={18} className="ml-0.5" fill="currentColor" />
+            </span>
+            Play video · {s.video?.length}
+          </span>
+          </div>
+          <span className="mt-5 hidden flex-wrap items-center gap-2 sm:flex">
+            {f.flow.map((step, i) => (
+              <span key={step} className="flex items-center gap-2">
+                <span className="rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink">
+                  {i === f.flow.length - 1 && <CheckCircle2 size={14} className="mr-1.5 inline text-arc-teal" />}
+                  {step}
+                </span>
+                {i < f.flow.length - 1 && <ArrowRight size={14} className="text-arc-pink" />}
+              </span>
+            ))}
+          </span>
+        </Link>
+
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-medium">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-arc-teal" aria-hidden="true" />
+            Live · {s.product}
+          </span>
+          <h3 className="heading mt-5 flex items-center gap-3 text-[34px] sm:text-[46px]">
+            <Icon size={34} className={a.text} aria-hidden="true" />
+            {s.industry}
+          </h3>
+          <p className="mt-4 text-lg leading-relaxed text-muted sm:text-xl">{f.tagline}</p>
+          <ul className="mt-6 grid gap-2.5">
+            {f.points.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-[16px] font-medium">
+                <CheckCircle2 size={19} className="shrink-0 text-arc-teal" /> {p}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to={s.path} className="btn-primary">
+              Watch and listen <ArrowRight size={17} />
+            </Link>
+            {s.useCase && (
+              <a href={s.useCase.pdf} target="_blank" rel="noopener" className="btn-secondary">
+                <FileText size={17} /> Use case · PDF
+              </a>
+            )}
+          </div>
+          {call && (
+            <p className="mt-5 flex items-center gap-2 text-[14px] text-muted">
+              <AudioLines size={16} className={a.text} /> Real demo call inside · {mins} · {call.outcome.toLowerCase()}
+            </p>
+          )}
         </div>
       </div>
-    </section>
+    </article>
   );
 }
 

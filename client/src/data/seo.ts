@@ -15,9 +15,9 @@ export const PAGES = {
       "RIMARC Voice calls every property enquiry within a minute, qualifies the buyer and books the meeting with your advisor. Hear a real demo call.",
   },
   "/solutions/voice-agent/healthcare": {
-    title: "AI Voice Agent for Healthcare · RIMARC Voice",
+    title: "AI Voice Agent for Clinics · RIMARC Voice",
     description:
-      "RIMARC Voice calls patient enquiries back fast and books the right appointment at a time that suits them. Try a live demo call.",
+      "RIMARC Voice calls every patient enquiry within a minute, answers from your clinic's information and books the consultation. Watch the video and hear a real call.",
   },
   "/solutions/voice-agent/e-commerce": {
     title: "AI Voice Agent for E-commerce · RIMARC Voice",
