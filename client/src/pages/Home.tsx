@@ -18,6 +18,18 @@ import {
   CheckCircle2,
   FileText,
   AudioLines,
+  Smile,
+  Timer,
+  MessagesSquare,
+  ShieldQuestion,
+  ShieldAlert,
+  Voicemail,
+  Zap,
+  Gauge,
+  Hourglass,
+  Users,
+  AudioWaveform,
+  CalendarCheck,
 } from "lucide-react";
 import Picture from "../components/Picture";
 import { Arc, Eyebrow, Reveal } from "../components/Brand";
@@ -31,6 +43,7 @@ export default function Home() {
     <>
       <Hero />
       <Solutions />
+      <Performance />
       <HowWeWork />
       <Trust />
       <ClosingCta />
@@ -207,6 +220,88 @@ function FeatureTile({ s, flip }: { s: Solution; flip: boolean }) {
         </div>
       </div>
     </article>
+  );
+}
+
+const STATS = [
+  { icon: Zap, value: "1.6", unit: "sec", label: "Response time on live phone calls", note: "In line with leading voice-AI platforms" },
+  { icon: Gauge, value: "1.1", unit: "sec", label: "Response time in simulated conversations", note: "Quick, natural back-and-forth" },
+  { icon: Hourglass, value: "~2", unit: "sec", label: "Lets the caller finish", note: "A short, natural pause, so callers are never cut off mid-thought" },
+  { icon: CalendarCheck, value: "< 2", unit: "min", label: "Time to book a meeting", note: "From hello to a confirmed advisor meeting" },
+  { icon: Users, value: "6", unit: "caller types", label: "Caller personalities tested", note: "From easy-going leads to hostile callers and phone systems" },
+  { icon: AudioWaveform, value: "Natural", unit: "pace", label: "Speaking pace", note: "The pace followed by the most successful sales calls" },
+];
+
+const CALLERS = [
+  { icon: Smile, type: "Cooperative lead", how: "Moves smoothly from introduction to a booked meeting" },
+  { icon: Timer, type: "Busy and impatient", how: "Keeps it short and goes straight to booking" },
+  { icon: MessagesSquare, type: "Chatty", how: "Answers briefly and steers the call back to the meeting" },
+  { icon: ShieldQuestion, type: "Sceptical", how: "Answers with facts only and never over-promises" },
+  { icon: ShieldAlert, type: "Annoyed or hostile", how: "Stays calm and respects do-not-call requests immediately" },
+  { icon: Voicemail, type: "Phone systems", how: "Recognises voicemail and call screeners, leaves a message or waits for the person" },
+];
+
+function Performance() {
+  return (
+    <section id="performance" className="container-page scroll-mt-28 pb-24 lg:pb-32">
+      <Reveal>
+        <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-white sm:px-12 lg:px-16 lg:py-20">
+          <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-arc-violet/30 blur-3xl" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-arc-orange/20 blur-3xl" aria-hidden="true" />
+
+          <div className="relative grid items-end gap-6 lg:grid-cols-2">
+            <div>
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/60">Performance snapshot</p>
+              <h2 className="heading mt-5 text-[36px] sm:text-[50px]">Fast, natural, and ready for any caller.</h2>
+            </div>
+            <p className="max-w-lg text-lg text-white/70 lg:justify-self-end">
+              How RIMARC Voice performs on live calls and automated test conversations.
+            </p>
+          </div>
+
+          <div className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {STATS.map(({ icon: Icon, value, unit, label, note }, i) => (
+              <Reveal key={label} delay={i * 60}>
+                <div className="h-full rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[14px] font-medium text-white/70">{label}</p>
+                    <Icon size={20} className="shrink-0 text-[#C4B1FF]" aria-hidden="true" />
+                  </div>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="arc-text text-[52px] font-semibold leading-none tracking-tight">{value}</span>
+                    <span className="text-[18px] font-medium text-white/80">{unit}</span>
+                  </p>
+                  <p className="mt-3 text-[14px] leading-relaxed text-white/60">{note}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="relative mt-14">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/60">Tested with every kind of caller</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {CALLERS.map(({ icon: Icon, type, how }, i) => (
+                <Reveal key={type} delay={i * 60}>
+                  <div className="flex h-full items-start gap-4 rounded-2xl bg-white p-5 text-ink">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-arc-orange/15 via-arc-pink/15 to-arc-violet/20 text-arc-violet">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{type}</span>
+                      <span className="mt-1 block text-[14px] leading-relaxed text-muted">{how}</span>
+                    </span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <p className="relative mt-10 text-[13px] text-white/50">
+            Measured on live calls and automated test conversations. Results depend on each client's phone line and setup.
+          </p>
+        </div>
+      </Reveal>
+    </section>
   );
 }
 
