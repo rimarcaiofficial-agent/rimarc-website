@@ -79,7 +79,7 @@ GitHub Actions + GitHub Pages · Google Apps Script. Node 22 for building.
 | `client/public/media/` | Product video + poster, and call recordings under `calls/` (MP3) |
 | `client/src/data/site.ts` | Site name, contact email, LinkedIn URL, menu (`NAV`) |
 | `client/src/data/seo.ts` | Title + description for every page (used in the browser and at build time) |
-| `client/src/data/formOptions.ts` | Form choices (industries, countries, dial codes). Must match the Apps Script lists. The demo form saves to the "Demo requests" tab; the old "Leads" tab keeps earlier entries. |
+| `client/src/data/formOptions.ts` | Form choices (dial codes). Must match the Apps Script lists. The demo form saves to the "Demo requests" tab; the old "Leads" tab keeps earlier entries. |
 | `client/src/lib/api.ts` | `submitForm()`: sends forms to Apps Script (or `/api` when `VITE_LEADS_URL` is unset) |
 | `client/index.html` | Page shell: meta tags, CSP, icons |
 | `client/public/` | Static files: favicons, app icons, `og-image.png`, `robots.txt`, `site.webmanifest`, `images/`, `email/`, `.well-known/security.txt` |

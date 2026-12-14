@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { CalendarCheck, CheckCircle2, Loader2 } from "lucide-react";
-import { DIAL_CODES, INDUSTRIES, LOCATIONS } from "../data/formOptions";
+import { DIAL_CODES } from "../data/formOptions";
 import { formTimer, submitForm } from "../lib/api";
 import { Arc } from "./Brand";
 
@@ -12,7 +12,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export default function DemoCallForm() {
   const elapsed = useMemo(() => formTimer(), []);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [industry, setIndustry] = useState<(typeof INDUSTRIES)[number]>("Real estate");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,9 +23,7 @@ export default function DemoCallForm() {
       dial_code: get("dial_code"),
       phone_number: get("phone_number"),
       company: get("company"),
-      location: get("location"),
-      industry,
-      message: get("message"),
+      form: "demo-request",
       consent: form.get("consent") === "on",
       company_website: get("company_website"),
       elapsed_ms: elapsed(),
@@ -71,7 +68,7 @@ export default function DemoCallForm() {
             </div>
 
             <div>
-              <label className="field-label" htmlFor="email">Work email</label>
+              <label className="field-label" htmlFor="email">Email</label>
               <input id="email" name="email" type="email" className="field" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
             </div>
 
@@ -97,43 +94,11 @@ export default function DemoCallForm() {
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="field-label" htmlFor="company">Company</label>
-                <input id="company" name="company" className="field" placeholder="Your company" autoComplete="organization" maxLength={120} />
-              </div>
-              <div>
-                <label className="field-label" htmlFor="location">Country</label>
-                <select id="location" name="location" className="field" defaultValue="India">
-                  {LOCATIONS.map((l) => (
-                    <option key={l}>{l}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <fieldset>
-              <legend className="field-label">Your industry</legend>
-              <div className="grid grid-cols-3 gap-2">
-                {INDUSTRIES.map((p) => (
-                  <label
-                    key={p}
-                    className={`flex min-h-12 cursor-pointer items-center justify-center rounded-full border px-4 py-2.5 text-center text-[14px] transition ${
-                      industry === p ? "border-navy bg-navy text-white" : "border-black/10 bg-white text-ink hover:border-black/25"
-                    }`}
-                  >
-                    <input type="radio" name="industry" value={p} checked={industry === p} onChange={() => setIndustry(p)} className="sr-only" />
-                    {p}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
             <div>
-              <label className="field-label" htmlFor="message">
-                What would you like to automate? <span className="font-normal text-subtle">(optional)</span>
+              <label className="field-label" htmlFor="company">
+                Company <span className="font-normal text-subtle">(optional)</span>
               </label>
-              <textarea id="message" name="message" rows={3} maxLength={500} className="field !h-auto py-3" placeholder="e.g. We get 500 leads a month from Meta ads and can't call them all fast enough." />
+              <input id="company" name="company" className="field" placeholder="Your company" autoComplete="organization" maxLength={120} />
             </div>
 
             <label className="flex items-start gap-3 text-[14px] text-muted">

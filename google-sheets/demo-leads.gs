@@ -39,7 +39,6 @@ const CONFIGURATIONS = [
   'Ocean View Residence (lower levels, closest to the sea)',
   'Sky Penthouse (4–5 Bedroom)', 'Retail / Shop', 'Not sure yet',
 ];
-const INDUSTRIES = ['Real estate', 'Clinic', 'Other'];
 const DIAL_CODES = ['+91', '+1', '+44', '+971', '+966', '+974', '+968', '+973', '+965'];
 
 const NAME_RE = /^[\p{L}][\p{L}\p{M} .'-]{1,79}$/u;
@@ -58,7 +57,7 @@ function doPost(e) {
     }
 
     if (d.type === 'contact') return saveContact_(d);
-    if (d.industry !== undefined) return saveDemoRequest_(d);
+    if (d.form === 'demo-request') return saveDemoRequest_(d);
     return saveDemo_(d);
   } catch (err) {
     return reply_({ ok: false, error: 'Something went wrong. Please try again.' });
@@ -69,7 +68,6 @@ function saveDemoRequest_(d) {
   const name = text_(d.full_name, 80);
   const email = text_(d.email, 254).toLowerCase();
   const company = text_(d.company, 120);
-  const message = text_(d.message, 500);
   const digits = String(d.phone_number || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
   const phone = String(d.dial_code || '') + digits;
 
@@ -78,21 +76,17 @@ function saveDemoRequest_(d) {
   if (DIAL_CODES.indexOf(d.dial_code) < 0 || digits.length < 6 || phone.length > 16) {
     return reply_({ ok: false, error: 'Please enter a valid phone number.' });
   }
-  if (LOCATIONS.indexOf(d.location) < 0 || INDUSTRIES.indexOf(d.industry) < 0) {
-    return reply_({ ok: false, error: 'Please check the form and try again.' });
-  }
   if (d.consent !== true) return reply_({ ok: false, error: 'Please agree to be contacted about the demo.' });
 
   return withLock_(function () {
-    const sheet = tab_(DEMO_SHEET, ['Submitted at (IST)', 'Full name', 'Email', 'Phone', 'Company', 'Industry', 'Country', 'What to automate', 'Consent', 'Source', 'Status']);
+    const sheet = tab_(DEMO_SHEET, ['Submitted at (IST)', 'Full name', 'Email', 'Phone', 'Company', 'Consent', 'Source', 'Status']);
     // One entry per email or phone every 24 hours (columns: C = email, D = phone).
     if (seenInLastDay_(sheet, [[3, email], [4, phone]])) {
       return reply_({ ok: true, message: "We've already received your request today. We'll be in touch within one working day." });
     }
-    sheet.appendRow([new Date(), safe_(name), safe_(email), "'" + phone, safe_(company), d.industry, d.location, safe_(message), 'Yes', 'rimarcai.com demo form', 'New']);
-    notify_('New demo request: ' + name + ' (' + d.industry + (company ? ', ' + company : '') + ')', email, [
+    sheet.appendRow([new Date(), safe_(name), safe_(email), "'" + phone, safe_(company), 'Yes', 'rimarcai.com demo form', 'New']);
+    notify_('New demo request: ' + name + (company ? ' (' + company + ')' : ''), email, [
       ['Name', name], ['Email', email], ['Phone', phone], ['Company', company || '-'],
-      ['Industry', d.industry], ['Country', d.location], ['What to automate', message || '-'],
     ]);
     return reply_({ ok: true, message: "Thanks! We've received your request. We'll get back to you within one working day to set up your demo call." });
   });
