@@ -5,12 +5,11 @@ import type { Recording, UpcomingRecording } from "../data/solutions";
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /**
- * A call recording with a progress bar, highlight markers, a transcript that follows the audio and the
+ * A call recording with a progress bar, highlight markers, clickable key moments and the
  * call outcome. The audio only loads when someone presses play.
  */
 export default function CallPlayer({ rec }: { rec: Recording }) {
   const audio = useRef<HTMLAudioElement>(null);
-  const list = useRef<HTMLOListElement>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -32,16 +31,8 @@ export default function CallPlayer({ rec }: { rec: Recording }) {
     };
   }, []);
 
-  const active = rec.transcript.reduce((acc, l, i) => (time >= l.start ? i : acc), -1);
   const activeMoment = rec.highlights.reduce((acc, h, i) => (time >= h.at && time < h.at + 20 ? i : acc), -1);
 
-  // Keep the line being spoken in view inside the transcript box only (never scroll the page).
-  useEffect(() => {
-    const box = list.current;
-    if (!box || active < 0 || !playing) return;
-    const el = box.children[active] as HTMLElement | undefined;
-    if (el) box.scrollTo({ top: el.offsetTop - box.clientHeight / 3, behavior: "smooth" });
-  }, [active, playing]);
 
   const seek = (t: number) => {
     const a = audio.current;
@@ -114,10 +105,10 @@ export default function CallPlayer({ rec }: { rec: Recording }) {
         </span>
       </div>
 
-      <div className="mt-8 grid gap-0 border-t border-white/10 lg:grid-cols-[1fr_1.25fr]">
-        <div className="border-white/10 px-6 py-6 sm:px-8 lg:border-r">
+      <div className="mt-8 border-t border-white/10">
+        <div className="px-6 py-6 sm:px-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FFB27A]">Moments to listen for</p>
-          <ol className="mt-4 grid gap-3">
+          <ol className="mt-4 grid gap-3 md:grid-cols-2">
             {rec.highlights.map((h, i) => (
               <li key={h.at}>
                 <button
@@ -139,31 +130,6 @@ export default function CallPlayer({ rec }: { rec: Recording }) {
                 </button>
               </li>
             ))}
-          </ol>
-        </div>
-        <div className="px-6 py-6 sm:px-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/60">Transcript</p>
-          <ol ref={list} className="relative mt-4 max-h-[420px] space-y-1 overflow-y-auto pr-2">
-            {rec.transcript.map((l, i) => {
-              const agent = l.speaker === "agent";
-              return (
-                <li key={l.start}>
-                  <button
-                    type="button"
-                    onClick={() => seek(l.start)}
-                    className={`grid w-full grid-cols-[44px_84px_1fr] gap-2 rounded-xl px-2 py-2 text-left text-[14px] leading-relaxed transition ${
-                      active === i ? "bg-white/10" : "hover:bg-white/5"
-                    }`}
-                  >
-                    <span className="font-mono text-[12px] text-white/40">{fmt(l.start)}</span>
-                    <span className={`font-semibold ${agent ? "text-[#C4B1FF]" : "text-[#FFB27A]"}`}>
-                      {agent ? rec.agentName : rec.prospectName}
-                    </span>
-                    <span className={active === i ? "text-white" : "text-white/75"}>{l.text}</span>
-                  </button>
-                </li>
-              );
-            })}
           </ol>
         </div>
       </div>
