@@ -19,11 +19,6 @@ export const PAGES = {
     description:
       "RIMARC Voice calls every patient enquiry within a minute, answers from your clinic's information and books the consultation. Watch the video and hear a real call.",
   },
-  "/solutions/voice-agent/e-commerce": {
-    title: "AI Voice Agent for E-commerce · RIMARC Voice",
-    description:
-      "RIMARC Voice calls customers to confirm orders and answer common questions in English, Hindi or Hinglish. Try a live demo call.",
-  },
   "/demos/ai-voice-sales-agent": {
     title: "RIMARC Voice · Live Demo · RIMARC AI",
     description:

@@ -232,7 +232,7 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "e-commerce",
-    path: "/solutions/voice-agent/e-commerce",
+    path: "/contact",
     status: "soon",
     product: "RIMARC Voice",
     industry: "E-commerce",

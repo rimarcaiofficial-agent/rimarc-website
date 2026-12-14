@@ -1,19 +1,11 @@
 import { Link } from "react-router";
-import { ArrowRight, AudioLines, CalendarCheck2, CheckCircle2, CirclePlay, ClipboardList, Download, FileText, PhoneCall, UserRoundCheck } from "lucide-react";
+import { ArrowRight, AudioLines, CheckCircle2, CirclePlay, Download, FileText } from "lucide-react";
 import CallPlayer, { UpcomingCall } from "../components/CallPlayer";
 import { Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
 import type { PagePath } from "../data/seo";
 import { solutionByPath, type Solution } from "../data/solutions";
-import WhatItSolves from "../sections/WhatItSolves";
-import RoiCalculator from "../components/RoiCalculator";
 
-const STEPS = [
-  { icon: PhoneCall, title: "Calls within a minute", text: "Every new enquiry gets a call while interest is highest." },
-  { icon: UserRoundCheck, title: "Starts with context", text: "Uses the details from your form or CRM, so it confirms instead of asking again." },
-  { icon: ClipboardList, title: "Captures every answer", text: "Outcome, interest, budget, timeline, a summary and the recording, logged automatically." },
-  { icon: CalendarCheck2, title: "Books and hands over", text: "Confirms the meeting, sends the invite and briefs your team." },
-];
 
 /** One page per industry for RIMARC Voice: recordings, the problems it solves and how it works. */
 export default function VoiceSolution({ path }: { path: PagePath }) {
@@ -146,18 +138,6 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
       </section>
 
 
-      {s.feature && (
-        <section id="roi" className="container-page scroll-mt-28 pb-24">
-          <Reveal>
-            <Eyebrow>ROI calculator</Eyebrow>
-            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">What could it add to your revenue?</h2>
-          </Reveal>
-          <Reveal delay={100} className="mt-10">
-            <RoiCalculator initial={s.slug === "healthcare" ? "clinics" : "real-estate"} />
-          </Reveal>
-        </section>
-      )}
-
       {s.useCase && (
         <section id="use-case" className="container-page scroll-mt-28 pb-24">
           <Reveal>
@@ -195,38 +175,16 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
         </section>
       )}
 
-      {s.slug === "real-estate" ? (
-        <WhatItSolves />
-      ) : (
-        <section className="container-page pb-24">
-          <Reveal>
-            <Eyebrow>How it works</Eyebrow>
-            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">From enquiry to booked, automatically.</h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 80}>
-                <div className="card h-full p-6">
-                  <Icon size={22} className="text-arc-violet" />
-                  <p className="mt-4 font-semibold">{title}</p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className="container-page pb-24">
         <Reveal>
           <div className="card flex flex-col items-start justify-between gap-6 p-8 sm:p-10 lg:flex-row lg:items-center">
             <div>
-              <h2 className="heading text-[28px] sm:text-[36px]">Want to hear it call you?</h2>
-              <p className="mt-2 text-muted">Enter your details and our agent will call you within a minute.</p>
+              <h2 className="heading text-[28px] sm:text-[36px]">See what it could add for you.</h2>
+              <p className="mt-2 text-muted">Put your own numbers into the ROI calculator, or tell us about your business.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/demos/ai-voice-sales-agent" className="btn-primary" data-demo-cta="">
-                Try a live demo <ArrowRight size={17} />
+              <Link to="/#roi" className="btn-primary">
+                Calculate your ROI <ArrowRight size={17} />
               </Link>
               <Link to="/contact" className="btn-secondary">Talk to us</Link>
             </div>

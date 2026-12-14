@@ -128,9 +128,6 @@ function Footer() {
         </nav>
         <div className="flex flex-col gap-3 text-[15px]">
           <p className="mb-1 text-[12px] font-medium uppercase tracking-[0.16em] text-subtle">Get in touch</p>
-          <a href={`https://${SITE.domain}`} className="w-fit text-ink/80 hover:text-ink">
-            {SITE.domain}
-          </a>
           <a href={`mailto:${SITE.email}`} className="inline-flex w-fit items-center gap-2 text-ink/80 hover:text-ink">
             <Mail size={16} /> {SITE.email}
           </a>
