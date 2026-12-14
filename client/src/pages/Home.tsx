@@ -35,6 +35,7 @@ import Picture from "../components/Picture";
 import { Arc, Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
 import HeroAnimation from "../components/HeroAnimation";
+import RoiCalculator from "../components/RoiCalculator";
 import { FEATURED_SOLUTIONS, SOLUTIONS, type Solution } from "../data/solutions";
 
 export default function Home() {
@@ -44,6 +45,7 @@ export default function Home() {
       <Hero />
       <Solutions />
       <Performance />
+      <Roi />
       <HowWeWork />
       <Trust />
       <ClosingCta />
@@ -300,6 +302,25 @@ function Performance() {
             Measured on live calls and automated test conversations. Results depend on each client's phone line and setup.
           </p>
         </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function Roi() {
+  return (
+    <section id="roi" className="container-page scroll-mt-28 pb-24 lg:pb-32">
+      <Reveal className="grid items-end gap-6 lg:grid-cols-2">
+        <div>
+          <Eyebrow>ROI calculator</Eyebrow>
+          <h2 className="heading mt-5 text-[36px] sm:text-[50px]">What could it add to your revenue?</h2>
+        </div>
+        <p className="max-w-lg text-lg text-muted lg:justify-self-end">
+          Start from the examples in our use cases, then put in your own numbers. See the result in US dollars, rupees or dirhams.
+        </p>
+      </Reveal>
+      <Reveal delay={100} className="mt-12">
+        <RoiCalculator />
       </Reveal>
     </section>
   );

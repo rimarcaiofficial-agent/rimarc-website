@@ -6,6 +6,7 @@ import { usePageMeta } from "../lib/usePageMeta";
 import type { PagePath } from "../data/seo";
 import { solutionByPath, type Solution } from "../data/solutions";
 import WhatItSolves from "../sections/WhatItSolves";
+import RoiCalculator from "../components/RoiCalculator";
 
 const STEPS = [
   { icon: PhoneCall, title: "Calls within a minute", text: "Every new enquiry gets a call while interest is highest." },
@@ -144,6 +145,18 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
         </div>
       </section>
 
+
+      {s.feature && (
+        <section id="roi" className="container-page scroll-mt-28 pb-24">
+          <Reveal>
+            <Eyebrow>ROI calculator</Eyebrow>
+            <h2 className="heading mt-5 text-[34px] sm:text-[46px]">What could it add to your revenue?</h2>
+          </Reveal>
+          <Reveal delay={100} className="mt-10">
+            <RoiCalculator initial={s.slug === "healthcare" ? "clinics" : "real-estate"} />
+          </Reveal>
+        </section>
+      )}
 
       {s.useCase && (
         <section id="use-case" className="container-page scroll-mt-28 pb-24">
