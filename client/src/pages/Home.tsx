@@ -17,7 +17,6 @@ import {
   Play,
   CheckCircle2,
   FileText,
-  AudioLines,
   Smile,
   Timer,
   MessagesSquare,
@@ -105,7 +104,7 @@ function Solutions() {
           <h2 className="heading mt-5 text-[36px] sm:text-[50px]">Pick your industry. Watch it work.</h2>
         </div>
         <p className="max-w-lg text-lg text-muted lg:justify-self-end">
-          Each solution has its own product video, a real demo call you can play and a use case you can download.
+          Each solution has its own product video and a use case you can download.
         </p>
       </Reveal>
 
@@ -157,8 +156,6 @@ function FeatureTile({ s, flip }: { s: Solution; flip: boolean }) {
   const f = s.feature!;
   const a = ACCENT[f.accent];
   const Icon = ICONS[s.slug as keyof typeof ICONS] ?? LineChart;
-  const call = s.recordings[0];
-  const mins = call ? `${Math.floor(call.duration / 60)}:${String(Math.round(call.duration % 60)).padStart(2, "0")}` : "";
   return (
     <article className={`relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br ${a.tint} bg-white`}>
       <div className={`grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
@@ -206,7 +203,7 @@ function FeatureTile({ s, flip }: { s: Solution; flip: boolean }) {
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={s.path} className="btn-primary">
-              Watch and listen <ArrowRight size={17} />
+              Explore the solution <ArrowRight size={17} />
             </Link>
             {s.useCase && (
               <a href={s.useCase.pdf} target="_blank" rel="noopener" className="btn-secondary">
@@ -214,11 +211,6 @@ function FeatureTile({ s, flip }: { s: Solution; flip: boolean }) {
               </a>
             )}
           </div>
-          {call && (
-            <p className="mt-5 flex items-center gap-2 text-[14px] text-muted">
-              <AudioLines size={16} className={a.text} /> Real demo call inside · {mins} · {call.outcome.toLowerCase()}
-            </p>
-          )}
         </div>
       </div>
     </article>

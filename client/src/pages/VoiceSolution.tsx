@@ -1,13 +1,12 @@
 import { Link } from "react-router";
-import { ArrowRight, AudioLines, CheckCircle2, CirclePlay, Download, FileText } from "lucide-react";
-import CallPlayer, { UpcomingCall } from "../components/CallPlayer";
+import { ArrowRight, CheckCircle2, CirclePlay, Download, FileText } from "lucide-react";
 import { Eyebrow, Reveal } from "../components/Brand";
 import { usePageMeta } from "../lib/usePageMeta";
 import type { PagePath } from "../data/seo";
 import { solutionByPath, type Solution } from "../data/solutions";
 
 
-/** One page per industry for RIMARC Voice: recordings, the problems it solves and how it works. */
+/** One page per industry for RIMARC Voice: video, the problems it solves and the use case. */
 export default function VoiceSolution({ path }: { path: PagePath }) {
   usePageMeta(path);
   const s = solutionByPath(path) as Solution;
@@ -41,9 +40,6 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
                   Book a demo call <ArrowRight size={17} />
                 </Link>
               )}
-              <a href="#calls" className="btn-secondary">
-                <AudioLines size={17} /> Hear a real call
-              </a>
               {s.useCase && (
                 <a href="#use-case" className="btn-secondary">
                   <FileText size={17} /> Use case
@@ -93,49 +89,6 @@ export default function VoiceSolution({ path }: { path: PagePath }) {
         </div>
       </section>
 
-      <section id="calls" className="container-page scroll-mt-28 pb-24">
-        <Reveal>
-          <Eyebrow>Hear it in action</Eyebrow>
-          <h2 className="heading mt-5 text-[34px] sm:text-[46px]">Real calls, start to finish.</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
-            Press play, or jump straight to a moment. Names and projects in demo calls are fictional; the conversations
-            are real calls with our agent.
-          </p>
-        </Reveal>
-        <div className="mt-10 grid gap-6">
-          {s.recordings.map((r) => (
-            <Reveal key={r.id}>
-              <CallPlayer rec={r} />
-            </Reveal>
-          ))}
-          {s.recordings.length === 0 && (
-            <Reveal>
-              <div className="flex flex-col items-center rounded-[var(--radius-card)] bg-navy px-6 py-16 text-center text-white">
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/10">
-                  <span className="pulse-ring absolute inset-0 rounded-full" aria-hidden="true" />
-                  <AudioLines size={34} className="eq-icon text-[#C4B1FF]" aria-hidden="true" />
-                </span>
-                <p className="mt-6 text-[22px] font-semibold">{s.industry} demo calls are on their way</p>
-                <p className="mt-2 max-w-md text-white/70">
-                  We're recording them now. Want to hear the agent first? Get a live call in under a minute.
-                </p>
-                <Link to="/demos/ai-voice-sales-agent" className="btn mt-7 bg-white text-ink hover:-translate-y-0.5" data-demo-cta="">
-                  Book a demo call <ArrowRight size={17} />
-                </Link>
-              </div>
-            </Reveal>
-          )}
-          {s.upcoming.length > 0 && (
-            <div className="grid gap-4 md:grid-cols-2">
-              {s.upcoming.map((u, i) => (
-                <Reveal key={u.id} delay={i * 80}>
-                  <UpcomingCall item={u} />
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
 
 
       {s.useCase && (
