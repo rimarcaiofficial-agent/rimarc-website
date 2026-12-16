@@ -121,7 +121,7 @@ a green tick, then hard-refresh the site (Cmd + Shift + R). Nothing else is need
 | Colours, fonts, button styles | `client/src/styles/index.css` (`@theme` tokens, `@utility` classes) |
 | New page | Add a route in `client/src/App.tsx`, a page in `client/src/pages/`, an entry in `client/src/data/seo.ts` (the sitemap updates itself) |
 | Images | Add an Unsplash id to `scripts/optimize-images.mjs`, run `npm run images`, use `<Picture slug="…">` |
-| Logo / icons | Edit `scripts/brand/make_brand_svgs.py`, then run the three commands in `brand-kit/README.md` |
+| Logo / icons | Wordmark: `scripts/brand/make_brand_svgs.py`. Icon (friendly agent, since 16 Dec 2026): `scripts/brand/make_agent_icon.py`. Steps in `brand-kit/README.md` |
 
 ### Changing the form handler (Apps Script): not automatic
 Editing `google-sheets/demo-leads.gs` in git does **not** change the live script. After editing:
