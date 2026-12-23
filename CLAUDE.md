@@ -28,7 +28,7 @@ Last full review: 28 Nov 2026.
 | Brand kit | `brand-kit/` in this repo + shared Drive folder "RIMARC AI" | Logos, icons, link preview, email signature |
 
 Retired (do not use): Render web service (deleted), the old sheet "My- RIMARC Website Demo Leads"
-and its script deployment (archived), the Urban Acres Search Console access (removed).
+and its script deployment (archived), the earlier Search Console access (removed).
 
 ### DNS records at GoDaddy (keep these)
 
@@ -135,7 +135,7 @@ Only if a **new** deployment is created does the URL change; then update `VITE_L
 ## 7. Rules for Claude Code sessions in this repo
 
 - **Commit author:** set this once per new clone, before the first commit:
-  `git config user.name "nit.megha" && git config user.email "nit.megha@gmail.com"`.
+  `git config user.name "RIMARC AI" && git config user.email "rimarcaiofficial@gmail.com"`.
 - Push to `main` only when the user asks for a change to go live; every push publishes the site.
 - Never commit secrets (API keys, passwords, `.env`). The repository is public.
 - Keep **one "Try a Live Demo" button on screen at a time**: the header button hides while a button
